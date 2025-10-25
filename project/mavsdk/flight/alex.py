@@ -33,20 +33,18 @@ async def run():
     await drone.action.arm()
 
     print("Taking off...")
-    await drone.offboard.set_position_ned(
-        PositionNedYaw(0.0, 0.0, 0.0, 0.0))
+    #    PositionNedYaw(0.0, 0.0, 0.0, 0.0))
     await drone.offboard.start()
-    await drone.offboard.set_position_velocity_ned(
-        PositionNedYaw(0.0, 0.0, -1 * altitude, 0.0),
-        VelocityNedYaw(0.0, 0.0, -1.0, 0.0)
+    await drone.offboard.set_position_ned(
+        PositionNedYaw(0.0, 0.0, -2, 0.0),
     )
-    await asyncio.sleep(5)
+    # await asyncio.sleep(2)
 
-    print("Pointing camera gimbal straight down")
-    await drone.gimbal.take_control(ControlMode.PRIMARY)
-    await drone.gimbal.set_mode(GimbalMode.YAW_LOCK)
-    await drone.gimbal.set_pitch_and_yaw(-90,0)
-    await asyncio.sleep(5)
+    # print("Pointing camera gimbal straight down")
+    # await drone.gimbal.take_control(ControlMode.PRIMARY)
+    # await drone.gimbal.set_mode(GimbalMode.YAW_LOCK)
+    # await drone.gimbal.set_pitch_and_yaw(-90,0)
+    # await asyncio.sleep(5)
 
     do_continue = True
     first_pic = True
@@ -121,7 +119,7 @@ async def take_photo_and_move(drone, camera, altitude, position, first_pic, pid_
         v_east = float(-pid_out[0])
 
         # Optional: saturate to safe speeds
-        vmax = 3.0  # m/s
+        vmax = 0.5  # m/s
         v_north = max(-vmax, min(vmax, v_north))
         v_east  = max(-vmax, min(vmax, v_east))
 
