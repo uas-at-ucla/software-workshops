@@ -32,19 +32,26 @@ async def run():
     print("Arming drone...")
     await drone.action.arm()
 
-    print("Taking off...")
-    #    PositionNedYaw(0.0, 0.0, 0.0, 0.0))
-    await drone.offboard.start()
-    await drone.offboard.set_position_ned(
-        PositionNedYaw(0.0, 0.0, -2, 0.0),
-    )
-    # await asyncio.sleep(2)
+    print("Starting offboard mode...")
+    # Step 1: Send an initial neutral position (required by PX4)
+    await drone.offboard.set_position_ned(PositionNedYaw(0.0, 0.0, 0.0, 0.0))
 
-    # print("Pointing camera gimbal straight down")
-    # await drone.gimbal.take_control(ControlMode.PRIMARY)
-    # await drone.gimbal.set_mode(GimbalMode.YAW_LOCK)
-    # await drone.gimbal.set_pitch_and_yaw(-90,0)
-    # await asyncio.sleep(5)
+    # Step 2: Start offboard mode
+    await drone.offboard.start()
+
+    print("Taking off to 2 meters...")
+    # Step 3: Command the drone to move up to 2 m (negative Z = up)
+    await drone.offboard.set_position_ned(PositionNedYaw(0.0, 0.0, -10.0, 0.0))
+
+    # Step 4: Wait a few seconds for it to reach altitude
+    await asyncio.sleep(5)
+
+
+    '''print("Pointing camera gimbal straight down")
+    await drone.gimbal.take_control(ControlMode.PRIMARY)
+    await drone.gimbal.set_mode(GimbalMode.YAW_LOCK)
+    await drone.gimbal.set_pitch_and_yaw(-90,0)
+    await asyncio.sleep(5)'''
 
     do_continue = True
     first_pic = True
